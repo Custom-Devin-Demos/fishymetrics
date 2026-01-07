@@ -151,6 +151,27 @@ There is plugin support which is passed a comma separated list of strings
 curl 'http://localhost:10023/scrape?model=<model-name>&target=1.2.3.4&plugins=example1,example2'
 ```
 
+### Certificate Monitoring Plugin
+
+The `cert` plugin monitors SSL certificates of management interfaces and exports certificate metadata as Prometheus metrics. This is useful for tracking certificate expiration and ensuring timely renewals.
+
+To enable certificate monitoring, add `cert` to the plugins parameter:
+
+```bash
+curl 'http://localhost:10023/scrape?model=<model-name>&target=1.2.3.4&plugins=cert'
+```
+
+The plugin exports the following metrics:
+
+| Metric | Description | Labels |
+| ------ | ----------- | ------ |
+| `redfish_cert_valid_from` | SSL certificate valid from date (Unix timestamp) | chassisSerialNumber, chassisModel, endpoint |
+| `redfish_cert_valid_until` | SSL certificate valid until date (Unix timestamp) | chassisSerialNumber, chassisModel, endpoint |
+| `redfish_cert_days_to_expire` | Days until SSL certificate expires | chassisSerialNumber, chassisModel, endpoint |
+| `redfish_cert_issuer` | SSL certificate issuer (value is always 1) | chassisSerialNumber, chassisModel, endpoint, issuer |
+
+The certificate plugin works with both `/scrape` and `/scrape/partial` endpoints.
+
 ### Docker
 
 To run the fishymetrics exporter as a Docker container using static crdentials, run:

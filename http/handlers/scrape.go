@@ -27,6 +27,7 @@ import (
 	"github.com/comcast/fishymetrics/exporter"
 	"github.com/comcast/fishymetrics/exporter/moonshot"
 	"github.com/comcast/fishymetrics/middleware/logging"
+	"github.com/comcast/fishymetrics/plugins/cert"
 	"github.com/comcast/fishymetrics/plugins/nuova"
 	fishy_vault "github.com/comcast/fishymetrics/vault"
 	"go.uber.org/zap"
@@ -84,6 +85,10 @@ func handler(ctx context.Context, w http.ResponseWriter, r *http.Request, cfg *S
 		if p == "nuova" {
 			plugs = append(plugs, &nuova.NuovaPlugin{})
 			log.Debug("nuova plugin added", zap.Any("trace_id", ctx.Value(logging.TraceIDKey("traceID"))))
+		}
+		if p == "cert" {
+			plugs = append(plugs, &cert.CertPlugin{})
+			log.Debug("cert plugin added", zap.Any("trace_id", ctx.Value(logging.TraceIDKey("traceID"))))
 		}
 	}
 
@@ -208,6 +213,10 @@ func partialHandler(ctx context.Context, w http.ResponseWriter, r *http.Request,
 		if p == "nuova" {
 			plugs = append(plugs, &nuova.NuovaPlugin{})
 			log.Debug("nuova plugin added", zap.Any("trace_id", ctx.Value(logging.TraceIDKey("traceID"))))
+		}
+		if p == "cert" {
+			plugs = append(plugs, &cert.CertPlugin{})
+			log.Debug("cert plugin added", zap.Any("trace_id", ctx.Value(logging.TraceIDKey("traceID"))))
 		}
 	}
 

@@ -103,6 +103,13 @@ func NewDeviceMetrics() *map[string]*metrics {
 			"deviceInfo": newServerMetric("redfish_device_info", "Current snapshot of device firmware information", nil, []string{"name", "chassisSerialNumber", "chassisModel", "firmwareVersion", "biosVersion"}),
 		}
 
+		CertMetrics = &metrics{
+			"certValidFrom":    newServerMetric("redfish_cert_valid_from", "SSL certificate valid from date (Unix timestamp)", nil, []string{"chassisSerialNumber", "chassisModel", "endpoint"}),
+			"certValidUntil":   newServerMetric("redfish_cert_valid_until", "SSL certificate valid until date (Unix timestamp)", nil, []string{"chassisSerialNumber", "chassisModel", "endpoint"}),
+			"certDaysToExpire": newServerMetric("redfish_cert_days_to_expire", "Days until SSL certificate expires", nil, []string{"chassisSerialNumber", "chassisModel", "endpoint"}),
+			"certIssuer":       newServerMetric("redfish_cert_issuer", "SSL certificate issuer", nil, []string{"chassisSerialNumber", "chassisModel", "endpoint", "issuer"}),
+		}
+
 		Metrics = &map[string]*metrics{
 			"up":                       UpMetric,
 			"thermalMetrics":           ThermalMetrics,
@@ -117,6 +124,7 @@ func NewDeviceMetrics() *map[string]*metrics {
 			"firmwareInventoryMetrics": FirmwareInventoryMetrics,
 			"memoryMetrics":            MemoryMetrics,
 			"deviceInfo":               DeviceMetrics,
+			"certMetrics":              CertMetrics,
 		}
 	)
 
